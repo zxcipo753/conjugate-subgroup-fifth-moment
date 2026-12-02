@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.91in,bottom=0.86in,left=1.13in,right=1.13in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!40!black]{hyperref}
+\hypersetup{pdftitle={A fifth-power counterexample for conjugate subgroups},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Odd spectral moments of right Cayley matrices},pdfkeywords={finite groups, conjugate subgroups, Cayley matrices, spectral moments, finite fields, Lean}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.6em}
+\title{\vspace{-1.1em}A fifth-power counterexample for conjugate subgroups}
+\author{Peiwei Wu \qquad Qian Peng\\[3pt]\normalsize The University of Melbourne}
+\date{\normalsize December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(H\) and \(K\) be conjugate subgroups of a finite group, let \(A=HK\cap KH\), and let \(C_A\) be the right Cayley matrix of \(A\). We construct a finite symmetric group and two conjugate word stabilizers for which \(\tr(C_A^5)<|A|^5\). The proof first produces a weighted five-rung Möbius ladder with a strict deficit. A finite-field construction gives an exact rational certificate for the ideal density and an error bound for its finite realization. A permutation action on words of prescribed joint frequencies then transfers the deficit to the group. The formal disproof is verified in Lean.
+\end{abstract}
+\noindent\textit{Keywords.} Finite groups, conjugate subgroups, Cayley matrices, spectral moments, finite fields.
+
+\section{The group inequality}
+For a subset \(A\) of a finite group \(G\), write \(C_A(g,h)=\one_A(g^{-1}h)\). When \(A=HK\cap KH\), inversion preserves \(A\), and \(C_A\) is symmetric. Every row sums to \(|A|\), so the constant vector accounts for \(|A|^p\) in the trace of \(C_A^p\). The question posed by \texttt{opq} asks whether the remaining eigenvalues have nonnegative \(p\)-th power sum whenever \(H,K\) are conjugate and \(p=2k+1\), \(k\ge1\) \cite{opq}.
+\begin{theorem}
+In a finite symmetric group there are conjugate subgroups \(H,K\) such that, for \(A=HK\cap KH\),
+\[
+                        \tr(C_A^5)<|A|^5 .
+\]
+\end{theorem}
+This example disproves the assertion that the inequality holds for every odd exponent \(2k+1\) with \(k\ge1\). We specify the two word stabilizers in Section~\ref{sec:word} and their alphabet in Section~\ref{sec:kernel}.
+
+The analytic input adapts the signed rank layers on finite symmetric matrices used in OpenAI's counterexample to Sidorenko's conjecture \cite[Sections 3--4]{openai}. That work compares a graph density with a power of the edge density. The group question requires a different normalization. Its row sum counts rectangles through an edge of a permutation orbit. We therefore normalize the rung weights by conditional rectangle counts before passing from a weighted ladder to an orbit.
+
+\section{Rectangles and word stabilizers}\label{sec:word}
+In a bipartite graph, index a matrix \(B\) by the edges. Put \(B_{(i,j),(k,l)}=1\) if both \((i,l)\) and \((k,j)\) are edges, allowing repeated vertices. A term in \(\tr(B^5)\) specifies five rungs and the ten crossed edges between consecutive rungs. These are the incidences of the ten-vertex Möbius ladder \(L_5\).
+
+Take two words \(x,y\) of length \(M\) with the same letter counts. Use as edges the orbit of \((x,y)\) under simultaneous coordinate permutations. Their stabilizers \(H=\Stab(x)\), \(K=\Stab(y)\) are conjugate. For the edges represented by \(g,h\in S_M\), the first crossed edge exists precisely when \(g^{-1}h\in HK\). For example, if \(g^{-1}h=uv\) for \(u\in H,v\in K\), the permutation \(gu\) realizes the edge \((gx,hy)\). The second crossed edge requires \(g^{-1}h\in KH\). Every orbit edge has \(|H\cap K|\) representatives, whence
+\[
+ |A|=|H\cap K|d,\qquad
+ \tr(C_A^5)=|H\cap K|^5\tr(B^5),
+\]
+where \(d\) is the common row sum of \(B\).
+
+To choose the joint word frequencies, consider a symmetric nonnegative rational kernel \(W=\sum_z W_z\) on a finite alphabet of size \(s\). Each \(W_z\) includes the probability of the state \(z\). Uniform averages over independent letters define
+\begin{equation}\label{eq:root}
+ r_{ij}=\E_{k,l}W_{il}W_{kl}W_{kj},\qquad
+ \alpha_z=\frac{\E W_z r}{\E W_z},\qquad U=\sum_z W_z/\alpha_z.
+\end{equation}
+The construction below makes every denominator positive. Let \(v\) be the density of \(L_5\) with \(U\) on the five rungs and \(W\) on the other edges. Take the probability \(\sigma(i,j,k,l)\) proportional to \(W_{ij}W_{il}W_{kl}W_{kj}\). All four corners have the same marginal \(\pi\), proportional to \(W_{ij}r_{ij}\). Symmetry of \(W\) gives equal letter marginals of \(\pi\).
+
+Let \(M\sigma\) be integral and choose \(x,y\) with joint frequencies \(\pi\). Completing the rectangle at \((x,y)\) with joint frequencies \(\sigma\) can be done in
+\[
+ \prod_e \binom{M\pi(e)}{(M\sigma(e,f))_f}
+ \ \ge\ \frac{\exp(M[\hs(\sigma)-\hs(\pi)])}{(M+1)^{s^4}}
+\]
+ways, where \(e,f\) denote opposite corners and \(\hs\) is entropy with natural logarithms. The inequality follows by taking the most likely outcome of the multinomial law with probabilities \(\sigma(e,f)/\pi(e)\) on each positive row. Every such completion is a neighbor in \(B\), so the displayed expression bounds \(d\) from below.
+
+Set \(U^\#=U/s^2\) and \(D=\exp(\E_\pi\log(U^\#W^2))\). A closed five-step walk in the orbit projects, in each coordinate, into a copy of \(L_5\). Every rung and every crossed edge has joint word frequencies \(\pi\). The product of the \(M\) ladder weights is therefore \(D^{5M}\) for each walk, and the complete sum over coordinatewise choices is \(v^M\). Hence \(D^{5M}\tr(B^5)\le v^M\). The normalization in \eqref{eq:root} gives
+\[
+ \hs(\sigma)-\hs(\pi)+\log D=\E_\pi\log(rU/W)\ \ge\ 0 .
+\]
+Indeed, apply concavity of the logarithm conditionally on the edge, with weights \(W_z/W\). The remaining sum is nonnegative by convexity of \(t\log t\), since \(\E W_zr\log(r/\alpha_z)\ge0\) for every state. All logarithms in expectations use the positive support. Combining the two estimates gives
+\begin{equation}\label{eq:walk}
+              \tr(B^5)/d^5\ \le\ (M+1)^{5s^4}v^M.
+\end{equation}
+
+Sections~\ref{sec:kernel}--\ref{sec:gap} will give \(v<1-10^{-38}\). Let \(L\) be the least common denominator of the entries of \(\sigma\) and take
+\[
+                          M=L(10^{40}s^4)^2 .
+\]
+Since \(\log(M+1)\le\sqrt M\), the right side of \eqref{eq:walk} is strictly below one. The alphabet, \(\sigma\), and any two words realizing \(\pi\) then determine a finite example. Different orders of the joint pairs give simultaneously conjugate choices of stabilizers.
+
+\section{A rational kernel with square correlations}\label{sec:kernel}
+Set \(q=5^{256}\), \(N=2^{16}\), and write \(V=\operatorname{Sym}_2(\F_q)\). A letter consists of a tag in \(\F_N\) and six independent pairs in \(V\times\{1,-1\}\). Thus \(s=64Nq^{18}\). A nonzero rank-one matrix is \(a uu^\top\) and its sign is the quadratic character \(\chi(a)\). At an active incidence use the normalized indicator that the matrix difference is rank one of a prescribed sign. There are \((q^2-1)/2\) matrices of each sign, so the nonzero indicator value is \(2q^3/(q^2-1)\). Inactive coordinates contribute one. The indicators are symmetric because \(\chi(-1)=1\).
+
+There are five ordinary coordinates and one marker. Choose four binary-linearly independent \(d_1,\ldots,d_4\in\F_N\), put \(d_5=\sum_{i=1}^4d_i\), and set \(c_i=d_i^{-1}\). The prescribed sign at ordinary coordinate \(i\) is multiplied by the two endpoint signs in that coordinate and by
+\[
+               h_i(a,b)=(-1)^{\mathrm{Tr}_{\F_N/\F_2}(c_iab)} .
+\]
+The marker uses the same endpoint rule with tag multiplier one. Multiplying the six resulting kernels at a fixed state and then averaging the states gives \(W\).
+
+The ordinary signs \(s_1,\ldots,s_5\) are independent and uniform. With \(C(s)=s_1s_2+s_2s_3+s_3s_4+s_4s_5-s_5s_1\), the conditional probability of an active marker of sign \(t\) is
+\[
+       \tfrac14\left(1+\tfrac1{10}C(s)+\tfrac{t}{20}\sum_i s_i\right),
+       \qquad t\in\{1,-1\}.
+\]
+The complementary probability gives an inactive marker. Write \(t=0\) in that state and \(u_i=t s_i\). Then \(\E u_i=m=1/40\). For \(i\ne j\), \(\E u_i u_j\) is \(1/20\) on four edges of the five-cycle, \(-1/20\) on the remaining edge and zero off the cycle. These correlations are the source of the negative fifth moment.
+
+For a fixed pattern of activities and prescribed signs in a single coordinate, assign the value \(\xi_e=0\) at an inactive incidence and its prescribed sign at an active one, before multiplying by the endpoint signs. If \(Q_j\) are the five squares of the ladder, integration of the finite geometric variables gives
+\begin{equation}\label{eq:approx}
+  \left|\E\prod_{e\in L_5} K_e -
+     \prod_{j=1}^5\left(1+\prod_{e\in Q_j}\xi_e\right)\right|
+       \ \le\ 10^{15}/\sqrt q .
+\end{equation}
+Here the tags and states are held fixed and their multipliers are included in \(\xi_e\). A marked square is covered by setting the eleven remaining incidences inactive. Appendix~\ref{app:geom} records the geometric estimates behind this uniform bound.
+
+\section{The fifth-moment gap}\label{sec:gap}
+Put \(u_0=1\). In the square-parity model of \eqref{eq:approx}, summing over the states on a square's two private sides leaves only the empty label and the five pairs consisting of the marker and one ordinary coordinate. For each nonempty pair both private sides contribute the mean \(m\). On fixing one corner state \(z\) of a square, the other three corners instead contribute \(m^3\). The product of the four tag twists is \(h_i(a-a',b-b')\), whose average is \(1/N\). Consequently the model value of \(\alpha_z\) is
+\[
+       \bar\alpha_z=1+\frac{m^3}{N}\sum_{i=1}^5 u_i(z).
+\]
+The two labels incident at the same rung give the rational matrix
+\[
+       T_{ij}=\E_z[u_i(z)u_j(z)/\bar\alpha_z],\qquad 0\le i,j\le5 .
+\]
+Write \(T_*\) for the submatrix on \(1,\ldots,5\), and \(b=m^2/N\). The normalized Fourier multiplier of \(m^2h_i\) at frequency \((a',b')\) is \(b(-1)^{\mathrm{Tr}(d_i a'b')}\). The single binary relation among the \(d_i\) forces the five signs to have product \(+1\). Each of the 16 resulting sign vectors occurs \(N/16\) times as \(a'b'\) ranges uniformly over the field. Each nonzero product has \(N-1\) ordered factorizations, and zero has \(2N-1\). Separating the principal frequency gives the exact ideal density
+\begin{align*}
+ v_*={}&\tr\!\left[(T\diag(1,b,b,b,b,b))^5\right]\\
+ &+\sum_{\varepsilon_1\cdots\varepsilon_5=1}
+ \left[\frac{N(N-1)}{16}+(N-1)\one_{\varepsilon=(1,1,1,1,1)}\right]
+ \tr\!\left[(T_*\diag(b\varepsilon_1,\ldots,b\varepsilon_5))^5\right].
+\end{align*}
+The sum ranges over sign vectors. Evaluating the finite sum as a rational number gives \(8.70156\cdot10^{-38}<1-v_*<8.70157\cdot10^{-38}\). The supplementary calculation exposes the numerator and denominator and reproduces this comparison with integer arithmetic.
+
+An ideal coordinate density is at most \(32\). By telescoping the six independent factors in \eqref{eq:approx}, the error for any fixed ladder and any marked square is at most \(\rho=6\cdot33^5\cdot10^{15}/\sqrt q\). Since \(\bar\alpha_z\ge 3/4\), the finite reciprocals are at most two, and division by the five marked-square factors increases the total comparison error to at most
+\[
+           (32+640\cdot2^{30})\rho<5.5\cdot10^{-55}.
+\]
+Thus \(v<1-10^{-38}\), as required in \eqref{eq:walk}.
+
+\appendix
+\section{Finite-field estimates for one coordinate}\label{app:geom}
+Write \(Q(a,b,c)=ac-b^2\). Label the five independent row matrices by \(X_j\), \(j\in\mathbb Z/5\). After a cyclic relabeling, column \(j\) sees \(X_j,X_{j+1},X_{j+2}\). Conditional on the row variables, the five center matrices and their signs are independent. At a given center, ranks and prescribed signs can be counted by the identity
+\[
+       \det(a uu^\top-b vv^\top)=-ab\,\det(u,v)^2 .
+\]
+A triple of rows is exceptional if a pair difference is null, or if the two binary quadratic forms obtained by subtracting the first row from the other two have a common isotropic projective direction. On a nonexceptional triple the ideal column factor is the product over its active row pairs \(i,k\) of \(1+\chi(Q(X_i-X_k))\xi_i\xi_k\), with the row signs incorporated into \(\xi_i\). The finite column count differs from this integer by at most \(24/q\). In particular, a single active edge has conditional mean one. For two active rows, the number of common centers is \(q\pm1\). For three active rows there are two centers when the three pair-sign equations hold. Each admissible center then accepts exactly one of its two signs. An incompatible assignment contributes zero.
+
+The contribution of the exceptional row tuples requires a weighted bound because their column counts can be large. For face \(j\) put \(a_j=3-\#\{\text{distinct rows in the face}\}\) and let \(b_j=1\) if its three rows are distinct on a null line, zero otherwise. Up to an absolute constant a column factor is bounded by \(q^{a_j+b_j}\). This follows by intersecting the translated null cones. Two distinct apices have \(O(q)\) common centers. Three distinct noncollinear apices have at most two, because an affine line contained in a null cone contains its apex. Three distinct collinear apices can have a common center only when their line is null. These upper bounds also cover partially active faces.
+
+If there are \(k\) distinct row values, their identifications cost \(q^{-3(5-k)}\). The probability that \(t\) specified distinct values lie on a single null line is at most \(2q^{3-2t}\). For five distinct rows, having three marked null-line faces forces two adjacent marked faces to share a line, placing four rows on it. Four marked faces force all five rows onto one line. Enumerating the 52 partitions of the five row positions covers the cases with repeated rows. For distinct rows with no marked face, a specified pair has null difference with probability \(1/q\). A specific triple has a common isotropic direction with probability at most \((q+1)/q^2\), by summing over the \(q+1\) directions. Together the profile count, the good-column errors and the mass of the ideal integrand on the exceptional tuples give an error at most \(1.01\cdot10^{14}/q\).
+
+It remains to average the ideal product. Fill the pair kernel \(\chi(Q(X-Y))\) by one at its null differences. Its values now square to one. The unnormalized covariance between two distinct translates of the original kernel has absolute value at most \(5q^2\), by summation of a split quadratic character in one matrix entry. Cauchy--Schwarz gives a normalized cut norm at most \(3/\sqrt q\) for the original kernel. Filling its null set adds at most \(1/q\). Consequently every nonempty simple graph on the five rows has signed moment bounded by \(4/\sqrt q\). Indeed, condition on the variables outside one selected edge and apply the cut bound to its two remaining vertices. Expanding the column product over its ten possible row pairs gives total coefficient bound \(2^{20}\). Its constant term retains exactly a factor \(1+\prod_{e\in Q_j}\xi_e\) for each pair appearing in two faces. Each row sign then occurs twice and cancels. Combining the two error bounds proves \eqref{eq:approx}. The supplementary finite estimates give the individual profile counts.
+
+\section*{Formal verification and research materials}
+The Lean declaration \texttt{OMA.disproof} has type \(\neg\,\texttt{(type\_of\% @OMA.S\_mo\_510001.main)}\). Its contradiction specializes the proposed inequality to \(k=2\). The local run of the Left to Solve checker accepted the submitted file with the axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The formal proof chooses a sufficiently large multiple of the rectangle denominator by exponential decay. The explicit \(M\) in Section~\ref{sec:word} uses the displayed elementary bound. The archival supplement includes the checked file, the checker's verdict, both detailed calculations, the exact rational certificate, and reproduction instructions \cite{archive,submission}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng directed the investigation of the public problem and selected the general fifth-power case and a counterexample search for further study. Codex developed the construction and its proof, carried out the finite-field and rational calculations, wrote the Lean formalization, ran the checker, and drafted the manuscript. Qian Peng is the corresponding author.
+
+\begin{thebibliography}{9}
+\bibitem{opq} \texttt{opq}. \emph{Odd spectral moments for conjugate subgroups}. MathOverflow, question 510001. \href{https://mathoverflow.net/questions/510001}{mathoverflow.net/questions/510001}.
+\bibitem{openai} OpenAI. \emph{A counterexample to Sidorenko's conjecture}. September 23, 2026. \href{https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026}{Manuscript and source materials}.
+\bibitem{archive} P. Wu and Q. Peng. \emph{A fifth-power counterexample for conjugate subgroups}. Version 1.0.0, 2026. \href{https://doi.org/10.5281/zenodo.24751357}{doi:10.5281/zenodo.24751357}. \href{https://github.com/zxcipo753/conjugate-subgroup-fifth-moment}{Research repository}.
+\bibitem{submission} P. Wu and Q. Peng. \emph{Formal disproof of mo-510001}. Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/184000}{open-math-agents pull request 184000}, 2026.
+\end{thebibliography}
+\end{document}

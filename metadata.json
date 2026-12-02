@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "title": "A fifth-power counterexample for conjugate subgroups",
+    "creators": [
+      {
+        "name": "Wu, Peiwei",
+        "affiliation": "The University of Melbourne"
+      },
+      {
+        "name": "Peng, Qian",
+        "affiliation": "The University of Melbourne"
+      }
+    ],
+    "description": "Let H and K be conjugate subgroups of a finite group, let A be the intersection of HK and KH, and let C_A be the right Cayley matrix of A. We construct a finite symmetric group and two conjugate word stabilizers for which tr(C_A^5) is strictly smaller than |A|^5. The proof first produces a weighted five-rung M\u00f6bius ladder with a strict deficit. A finite-field construction gives an exact rational certificate for the ideal density and an error bound for its finite realization. A permutation action on words of prescribed joint frequencies then transfers the deficit to the group. The formal disproof is verified in Lean.",
+    "notes": "Peiwei Wu and Qian Peng directed the investigation of the public problem and selected the general fifth-power case and a counterexample search for further study. Codex developed the construction and its proof, carried out the finite-field and rational calculations, wrote the Lean formalization, ran the checker, and drafted the manuscript. Qian Peng is the corresponding author.",
+    "version": "1.0.0",
+    "publication_date": "2026-12-03",
+    "doi": "10.5281/zenodo.24751357",
+    "language": "eng",
+    "license": "cc-by-4.0",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "keywords": [
+      "finite groups",
+      "conjugate subgroups",
+      "Cayley matrices",
+      "spectral moments",
+      "finite-field combinatorics",
+      "Lean"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/conjugate-subgroup-fifth-moment",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/184000",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://mathoverflow.net/questions/510001",
+        "relation": "references"
+      },
+      {
+        "identifier": "https://github.com/openai/math/tree/main/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026",
+        "relation": "references"
+      }
+    ]
+  }
+}
